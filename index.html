@@ -1,24 +1,22 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Gerador de Estudos com React</title>
 
-        <!-- Carrega o Tailwind CSS via CDN -->
+        <!-- Tema antes da pintura: claro por padrão, escuro só pela escolha gravada. -->
+        <script>
+            try { document.documentElement.setAttribute('data-tema', localStorage.getItem('tema') === 'escuro' ? 'escuro' : 'claro'); } catch (e) {}
+        </script>
+        <!-- Padrão visual único (variáveis, IBM Plex local, componentes) e Tailwind só com esses tokens. -->
+        <link rel="preload" href="fonts/IBMPlexSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="padrao.css">
         <script src="https://cdn.tailwindcss.com"></script>
-
-        <!-- Carrega a fonte Inter do Google Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-        
+        <script src="padrao-tailwind.js"></script>
         <style>
-            /* Estilos base para garantir a fonte */
-            body {
-                font-family: 'Inter', sans-serif;
-            }
+            .area-texto { width: 100%; padding: 0.5rem var(--controle-px); background: var(--superficie); color: var(--texto); border: 1px solid var(--borda-forte); border-radius: 8px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: var(--tam-campo); }
         </style>
         </head>
 
@@ -46,32 +44,34 @@
 
                 // --- ÍCONES SVG COMO COMPONENTES ---
                 const InstagramIcon = () => (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="18.5" y1="5.5" x2="18.51" y2="5.5"></line></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="18.5" y1="5.5" x2="18.51" y2="5.5"></line></svg>
                 );
 
                 const LinkedInIcon = () => (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                 );
 
                 const GitHubIcon = () => (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                 );
 
                 const SunIcon = () => (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
                 );
 
                 const MoonIcon = () => (
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 );
 
                 // --- COMPONENTES DA UI ---
                 const Header = ({ theme, toggleTheme }) => (
-                    <header className="text-center mb-10 relative">
-                        <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">Gerador de Estudos</h1>
-                        <p className="mt-3 text-lg text-gray-500 dark:text-gray-400">Crie um prompt para gerar seu JSON ou cole-o manualmente.</p>
-                        <button onClick={toggleTheme} className="absolute top-0 right-0 p-2 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700 transition">
-                            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+                    <header className="mb-8 flex items-start justify-between gap-4">
+                        <div>
+                            <h1 className="text-titulo-pagina font-bold">Gerador de <span className="text-primaria">Estudos</span></h1>
+                            <p className="mt-2 text-subtitulo text-texto-sub">Crie um prompt para gerar seu JSON ou cole-o manualmente.</p>
+                        </div>
+                        <button onClick={toggleTheme} aria-label={theme === 'escuro' ? 'Usar o tema claro' : 'Usar o tema escuro'} title={theme === 'escuro' ? 'Usar o tema claro' : 'Usar o tema escuro'} className="botao botao-fantasma botao-icone shrink-0">
+                            {theme === 'escuro' ? <SunIcon /> : <MoonIcon />}
                         </button>
                     </header>
             );
@@ -105,31 +105,31 @@
                 };
 
                 return (
-                    <div className="bg-gray-100 dark:bg-gray-800/50 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-xl font-bold mb-3 text-purple-600 dark:text-purple-300">✨ Gerador de Prompt para IA</h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">Preencha os campos para criar um prompt otimizado.</p>
+                    <div className="bg-fundo p-6 rounded-card border border-borda">
+                        <h3 className="text-chamada font-semibold mb-2">Gerador de Prompt para IA</h3>
+                        <p className="text-apoio text-texto-sub mb-4">Preencha os campos para criar um prompt otimizado.</p>
 
                         <div>
-                            <label htmlFor="ai-topic-input" className="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">Tópico; Quantidade; Dificuldade</label>
+                            <label htmlFor="ai-topic-input" className="block text-apoio font-semibold mb-1 text-texto-2">Tópico; Quantidade; Dificuldade</label>
                             <input
                                 type="text"
                                 id="ai-topic-input"
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
-                                className="w-full p-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 text-gray-900 dark:text-white"
+                                className="campo w-full"
                                 placeholder="Ex: React; 5; Média"
                             />
                         </div>
 
-                        <button onClick={handleGenerate} className="mt-4 w-full bg-purple-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-purple-700 transition">
+                        <button onClick={handleGenerate} className="botao botao-primario botao-cta mt-4 w-full">
                             Gerar Prompt
                         </button>
 
                         {localPrompt && (
                             <div className="mt-4">
-                                <label className="block text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">Seu prompt gerado:</label>
-                                <textarea value={localPrompt} readOnly rows="5" className="w-full p-3 bg-gray-200 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-700 dark:text-gray-300"></textarea>
-                                <button onClick={handleCopy} className="mt-2 w-full bg-gray-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-gray-700">
+                                <label className="block text-apoio font-semibold mb-1 text-texto-2">Seu prompt gerado:</label>
+                                <textarea value={localPrompt} readOnly rows="5" className="area-texto"></textarea>
+                                <button onClick={handleCopy} className="botao botao-secundario mt-2 w-full">
                                     {isCopied ? 'Copiado!' : 'Copiar Prompt'}
                                 </button>
                             </div>
@@ -141,19 +141,19 @@
                 const JsonInput = ({ jsonInput, setJsonInput, onGenerate }) => {
                     return (
                         <div>
-                            <h3 className="text-lg font-semibold mb-2 text-gray-700 dark:text-gray-300">Cole o JSON gerado aqui</h3>
+                            <h3 className="text-chamada font-semibold mb-2">Cole o JSON gerado aqui</h3>
                             <textarea
                                 value={jsonInput}
                                 onChange={(e) => setJsonInput(e.target.value)}
                                 rows="8"
-                                className="w-full p-4 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 text-sm text-gray-800 dark:text-gray-300"
+                                className="area-texto"
                                 placeholder="Cole o JSON da sua IA aqui..."
                             />
-                            <div className="flex gap-4 mt-4">
-                                <button onClick={() => onGenerate('questoes')} className="w-full bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600">
+                            <div className="flex flex-col sm:flex-row gap-2 mt-4">
+                                <button onClick={() => onGenerate('questoes')} className="botao botao-secundario w-full">
                                     Ver como Questões
                                 </button>
-                            <button onClick={() => onGenerate('flashcards')} className="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700">
+                            <button onClick={() => onGenerate('flashcards')} className="botao botao-primario w-full">
                                 Ver como Flashcards
                             </button>
                         </div>
@@ -162,27 +162,24 @@
             };
 
                 const QuestionCard = ({ item, isCorrect, onToggleCorrect, onToggleAnswer, isRevealed }) => {
-                    const levelColor = {
-                        'Fácil': 'bg-green-100 text-green-800 border-green-300 dark:bg-green-900/50 dark:text-green-300 dark:border-green-700',
-                        'Médio': 'bg-yellow-100 text-yellow-800 border-yellow-300 dark:bg-yellow-900/50 dark:text-yellow-300 dark:border-yellow-700',
-                        'Difícil': 'bg-red-100 text-red-800 border-red-300 dark:bg-red-900/50 dark:text-red-300 dark:border-red-700',
-                    };
+                    // Nível vira selo: baixo neutro, médio roxo claro, alto roxo forte.
+                    const levelColor = { 'Fácil': 'selo-neutro', 'Médio': 'selo-medio', 'Difícil': 'selo-forte' };
 
                     return (
-                        <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 rounded-lg shadow-lg relative">
-                            <button onClick={onToggleCorrect} className={`${isCorrect ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-300'} absolute top-4 right-4 w-8 h-8 rounded-full font-bold text-lg flex items-center justify-center transition`}>&check;</button>
-                            <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
-                                <p className="text-sm font-medium text-purple-600 dark:text-purple-400">{item.assunto || 'N/A'}</p>
-                                <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${levelColor[item.nivel] || 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-300'}`}>{item.nivel || 'N/A'}</span>
+                        <div className="cartao p-6 relative">
+                            <button onClick={onToggleCorrect} aria-pressed={!!isCorrect} aria-label="Marcar como acerto" title="Acertei" className={`botao botao-icone ${isCorrect ? 'bg-ok text-sobre-destaque' : 'botao-secundario'} !absolute top-4 right-4`}><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button>
+                            <div className="flex justify-between items-center mb-4 flex-wrap gap-2 pr-12">
+                                <p className="rotulo">{item.assunto || 'N/A'}</p>
+                                <span className={`selo ${levelColor[item.nivel] || 'selo-medio'}`}>{item.nivel || 'N/A'}</span>
                             </div>
-                        <p className="text-gray-800 dark:text-gray-200 text-lg mb-4 pr-10">{item.pergunta || 'N/A'}</p>
-                        <div className="border-t border-gray-200 dark:border-gray-700 pt-3">
-                            <button onClick={onToggleAnswer} className="text-sm font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-500 dark:hover:text-purple-300">
+                        <p className="text-chamada font-semibold mb-4 pr-12">{item.pergunta || 'N/A'}</p>
+                        <div className="border-t border-borda pt-3">
+                            <button onClick={onToggleAnswer} aria-expanded={!!isRevealed} className="toque text-apoio font-semibold text-primaria hover:text-primaria-forte min-h-controle-pequeno">
                                 {isRevealed ? 'Ocultar Resposta' : 'Mostrar Resposta'}
                             </button>
                             {isRevealed && (
                                 <div className="mt-2">
-                                    <p className="text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-900/50 p-3 rounded-md">{item.resposta || 'N/A'}</p>
+                                    <p className="text-texto-2 bg-fundo p-3 rounded-controle">{item.resposta || 'N/A'}</p>
                                 </div>
                             )}
                         </div>
@@ -192,31 +189,28 @@
 
                 const Flashcard = ({ item, isCorrect, onToggleCorrect }) => {
                     const [isFlipped, setIsFlipped] = useState(false);
-                    const levelColor = {
-                        'Fácil': 'bg-green-100 text-green-800 border-green-300 dark:bg-green-900/50 dark:text-green-300 dark:border-green-700',
-                        'Médio': 'bg-yellow-100 text-yellow-800 border-yellow-300 dark:bg-yellow-900/50 dark:text-yellow-300 dark:border-yellow-700',
-                        'Difícil': 'bg-red-100 text-red-800 border-red-300 dark:bg-red-900/50 dark:text-red-300 dark:border-red-700',
-                    };
+                    // Nível vira selo: baixo neutro, médio roxo claro, alto roxo forte.
+                    const levelColor = { 'Fácil': 'selo-neutro', 'Médio': 'selo-medio', 'Difícil': 'selo-forte' };
 
                 return (
                     <div className="relative" style={{ perspective: '1000px' }}>
-                        <button onClick={onToggleCorrect} className={`${isCorrect ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-300'} absolute top-4 right-4 w-8 h-8 rounded-full font-bold text-lg flex items-center justify-center transition z-20`}>&check;</button>
+                        <button onClick={onToggleCorrect} aria-pressed={!!isCorrect} aria-label="Marcar como acerto" title="Acertei" className={`botao botao-icone ${isCorrect ? 'bg-ok text-sobre-destaque' : 'botao-secundario'} !absolute top-4 right-4 z-20`}><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></button>
                         <div
                             className="relative w-full h-56 transition-transform duration-700 cursor-pointer"
                             style={{ transformStyle: 'preserve-3d', transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
                             onClick={() => setIsFlipped(!isFlipped)}
                         >
                             {/* Frente */}
-                            <div className="absolute w-full h-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 flex flex-col justify-center items-center text-center" style={{ backfaceVisibility: 'hidden' }}>
-                                <div className="absolute top-4 left-4 right-4 flex justify-between items-center">
-                                    <p className="text-sm font-medium text-purple-600 dark:text-purple-400">{item.assunto || 'N/A'}</p>
-                                    <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${levelColor[item.nivel] || 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-300'}`}>{item.nivel || 'N/A'}</span>
+                            <div className="absolute w-full h-full cartao p-6 flex flex-col justify-center items-center text-center" style={{ backfaceVisibility: 'hidden' }}>
+                                <div className="absolute top-4 left-6 right-16 flex justify-between items-center gap-2">
+                                    <p className="rotulo">{item.assunto || 'N/A'}</p>
+                                    <span className={`selo ${levelColor[item.nivel] || 'selo-medio'}`}>{item.nivel || 'N/A'}</span>
                                 </div>
-                                <p className="text-xl font-semibold text-gray-800 dark:text-gray-200">{item.pergunta || 'N/A'}</p>
+                                <p className="text-chamada font-semibold">{item.pergunta || 'N/A'}</p>
                             </div>
                             {/* Verso */}
-                            <div className="absolute w-full h-full bg-purple-100 dark:bg-purple-900/50 border border-purple-200 dark:border-purple-700 rounded-lg p-6 flex justify-center items-center text-center" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
-                                <p className="text-lg text-purple-800 dark:text-gray-200">{item.resposta || 'N/A'}</p>
+                            <div className="absolute w-full h-full cartao-destaque p-6 flex justify-center items-center text-center" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+                                <p className="text-corpo text-sobre-destaque">{item.resposta || 'N/A'}</p>
                             </div>
                         </div>
                     </div>
@@ -224,12 +218,12 @@
             };
 
                 const Footer = () => (
-                    <footer className="text-center mt-12 text-gray-500 dark:text-gray-400">
-                        <p className="text-sm mb-4">Criado por Pedro Teles para facilitar seus estudos.</p>
-                        <div className="flex justify-center items-center space-x-6">
-                            <a href="https://www.instagram.com/eusouopeu" target="_blank" rel="noopener noreferrer" className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition" aria-label="Instagram"><InstagramIcon /></a>
-                            <a href="https://www.linkedin.com/in/teles-pedro" target="_blank" rel="noopener noreferrer" className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition" aria-label="LinkedIn"><LinkedInIcon /></a>
-                            <a href="https://github.com/eusouopeu" target="_blank" rel="noopener noreferrer" className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition" aria-label="GitHub"><GitHubIcon /></a>
+                    <footer className="text-center mt-12 text-texto-sub">
+                        <p className="text-apoio mb-4">Criado por Pedro Teles para facilitar seus estudos.</p>
+                        <div className="flex justify-center items-center gap-2">
+                            <a href="https://www.instagram.com/eusouopeu" target="_blank" rel="noopener noreferrer" className="botao botao-fantasma botao-icone" aria-label="Instagram"><InstagramIcon /></a>
+                            <a href="https://www.linkedin.com/in/teles-pedro" target="_blank" rel="noopener noreferrer" className="botao botao-fantasma botao-icone" aria-label="LinkedIn"><LinkedInIcon /></a>
+                            <a href="https://github.com/eusouopeu" target="_blank" rel="noopener noreferrer" className="botao botao-fantasma botao-icone" aria-label="GitHub"><GitHubIcon /></a>
                     </div>
                 </footer>
             );
@@ -241,26 +235,13 @@
                     const [studyState, setStudyState] = useState({});
                     const [viewMode, setViewMode] = useState('');
                     const [error, setError] = useState('');
-                    const [theme, setTheme] = useState('dark');
-
-                useEffect(() => {
-                    const savedTheme = localStorage.getItem('study-app-theme') || 'dark';
-                    setTheme(savedTheme);
-                }, []);
-
-                useEffect(() => {
-                    if (theme === 'dark') {
-                        document.documentElement.classList.add('dark');
-                        document.body.style.backgroundColor = '#111827';
-                    } else {
-                        document.documentElement.classList.remove('dark');
-                        document.body.style.backgroundColor = '#f3f4f6';
-                    }
-                    localStorage.setItem('study-app-theme', theme);
-                }, [theme]);
+                    // Tema claro por padrão; a escolha fica no localStorage e vira data-tema no <html>.
+                    const [theme, setTheme] = useState(temaAtual());
 
                 const toggleTheme = () => {
-                    setTheme(prevTheme => prevTheme === 'dark' ? 'light' : 'dark');
+                    const proximo = theme === 'escuro' ? 'claro' : 'escuro';
+                    definirTema(proximo);
+                    setTheme(proximo);
                 };
 
                 useEffect(() => {
@@ -308,19 +289,19 @@
                 // ...
 
                 return (
-                    <div className="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white min-h-screen">
-                        <div className="container mx-auto p-4 md:p-8 max-w-7xl">
+                    <div className="bg-fundo text-texto min-h-screen">
+                        <div className="mx-auto px-margem py-6 md:py-8 max-w-6xl">
                             <Header theme={theme} toggleTheme={toggleTheme} />
-                            <main className="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-xl shadow-lg dark:shadow-2xl dark:shadow-purple-900/10 border border-gray-200 dark:border-gray-700">
-                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <main className="cartao p-4 md:p-8">
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                     <PromptGenerator setGeneratedPrompt={setJsonInput} />
                                     <div>
                                         <JsonInput jsonInput={jsonInput} setJsonInput={setJsonInput} onGenerate={handleGenerate} />
-                                        {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
+                                        {error && <p role="alert" className="mt-2 text-apoio text-erro">{error}</p>}
                                     </div>
                                 </div>
 
-                                {studyData.length > 0 && <hr className="my-8 border-gray-200 dark:border-gray-700" />}
+                                {studyData.length > 0 && <hr className="my-8 border-borda" />}
 
                                 <div className={viewMode === 'flashcards' ? 'grid grid-cols-1 md:grid-cols-2 gap-6' : 'space-y-6'}>
                                     {viewMode === 'questoes' && studyData.map(item => (
@@ -344,13 +325,13 @@
                                 </div>
 
                                 {studyData.length > 0 && (
-                                    <div className="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700">
-                                        <h3 className="text-xl font-bold text-center text-gray-800 dark:text-gray-200 mb-4">Relatórios</h3>
-                                        <div className="flex flex-col sm:flex-row justify-center gap-4">
-                                            <button className="w-full sm:w-auto bg-gray-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-500 transition">
+                                    <div className="mt-10 pt-6 border-t border-borda">
+                                        <h3 className="text-titulo font-bold text-center mb-4">Relatórios</h3>
+                                        <div className="flex flex-col sm:flex-row justify-center gap-2">
+                                            <button className="botao botao-secundario w-full sm:w-auto">
                                                 Baixar Resumo de Acertos
                                             </button>
-                                            <button className="w-full sm:w-auto bg-red-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-red-700 transition">
+                                            <button className="botao botao-secundario w-full sm:w-auto">
                                                 Baixar JSON dos Erros
                                             </button>
                                         </div>

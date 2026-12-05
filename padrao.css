@@ -1,0 +1,201 @@
+/* Padrão visual único (~/Codigos/_shared/design-standards.md), copiado do site do Interlúdio
+   (web/sites/Interlúdio/site-apresentacao/src/index.css). Todo tamanho e toda cor saem daqui, com nome
+   pelo papel; o Tailwind só conhece esses nomes (padrao-tailwind.js). Tema claro sempre por padrão;
+   o escuro vem do botão de tema, que grava data-tema="escuro" no <html>. */
+:root,
+:root[data-tema="claro"] {
+  --fundo: #f4f1ea;          /* área do conteúdo */
+  --barra: #ece7dc;          /* barra lateral, cabeçalho e trilho de pílulas */
+  --superficie: #fffdf9;     /* cartões */
+  --suave: #ece7dc;          /* realce leve */
+  --texto: #1f1d1a;
+  --texto-2: #2e2b27;
+  --texto-sub: #6b655b;
+  --borda: #e2dccf;
+  --borda-forte: #d3ccbd;
+  --borda-card: var(--borda);
+
+  --primaria: #7e22ce;
+  --primaria-forte: #6b21a8;
+  --primaria-suave: #f3e8ff;
+  --primaria-linha: #d8b4fe;
+  --sobre-primaria: #ffffff;
+  --destaque: #7e22ce;       /* cartão roxo de destaque */
+  --selo: #7e22ce;           /* selo forte, pílula ativa e cabeçalho de tabela */
+  --selo-suave: #f3e8ff;     /* selo médio */
+  --sobre-selo-suave: #6b21a8;
+  --selo-neutro: #6b655b;
+  --cabecalho-tabela: var(--selo);
+  --sobre-destaque: #ffffff;
+  --sobre-destaque-2: #f3e8ff;
+
+  /* Escalas ordenadas (mapa de calor, níveis) em degraus do roxo. */
+  --serie-1: #e9d5ff;
+  --serie-2: #c084fc;
+  --serie-3: #9333ea;
+  --serie-4: #6b21a8;
+  /* Séries categóricas: roxo dominante, petróleo e laranja só como 2ª e 3ª (laranja nunca em texto). */
+  --categoria-1: #7e22ce;
+  --categoria-2: #0f766e;
+  --categoria-3: #ea580c;
+  --trilho: #ece7dc;         /* trilho de barra e grade de gráfico */
+
+  /* Cores semânticas: só para estado. */
+  --ok: #157a45;
+  --ok-suave: #e4f2ea;
+  --alerta: #b45309;
+  --alerta-suave: #fef3c7;
+  --erro: #b23a2f;
+  --erro-suave: #f8e9e7;
+  --foco: #2563eb;
+
+  --sombra-camada: 0 8px 24px rgb(31 29 26 / 0.14);
+}
+:root[data-tema="escuro"] {
+  --fundo: #1c1b19; --barra: #161514; --superficie: #33312e; --suave: #403d39;
+  --texto: #f1eee8; --texto-2: #e2ded6; --texto-sub: #b3ada4;
+  --borda: #4a4743; --borda-forte: #5c5853; --borda-card: var(--borda);
+  --primaria: #a855f7; --primaria-forte: #c084fc; --primaria-suave: #3b2a4d; --primaria-linha: #6b21a8; --sobre-primaria: #161514;
+  --destaque: #6b21a8; --selo: #7e22ce; --selo-suave: #3b2a4d; --sobre-selo-suave: #e9d5ff; --selo-neutro: #5c5853;
+  --cabecalho-tabela: #7e22ce; --sobre-destaque: #ffffff; --sobre-destaque-2: #f3e8ff;
+  --serie-1: #3b0764; --serie-2: #6b21a8; --serie-3: #a855f7; --serie-4: #d8b4fe;
+  --categoria-1: #a855f7; --categoria-2: #0d9488; --categoria-3: #ea580c; --trilho: #403d39;
+  --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
+  --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+:root { color-scheme: light; }
+:root[data-tema="escuro"] { color-scheme: dark; }
+
+/* Medidas, escala de texto e alturas de controle. Desktop: micro 12, apoio e corpo 14, chamada 20,
+   subtítulo 16, seção 28, KPI 36, página 42. Celular (abaixo de 640 px): 11, 13, 15, 18, 26. */
+:root {
+  --margem-tela: 16px;
+  --toque: 44px;
+  --controle-pequeno: 28px;  /* pílula e selo clicável */
+  --controle: 32px;          /* botão e campo (36 no celular) */
+  --controle-cta: 44px;      /* ação principal no celular */
+  --controle-px: 12px;
+  --controle-cta-px: 16px;
+
+  --tam-micro: 0.75rem;
+  --tam-apoio: 0.875rem;
+  --tam-corpo: 0.875rem;
+  --tam-campo: 0.875rem;
+  --tam-chamada: 1.25rem;
+  --tam-subtitulo: 1rem;
+  --tam-titulo: 1.75rem;
+  --tam-numero-chave: 2.25rem;
+  --tam-titulo-pagina: 2.625rem;
+  --tam-unidade: 0.5556em;
+
+  --dur-micro: 180ms;
+  --curva-move: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (min-width: 640px) { :root { --margem-tela: 24px; } }
+@media (max-width: 639px) {
+  :root {
+    --controle: 36px;
+    --tam-micro: 0.6875rem; --tam-apoio: 0.8125rem; --tam-corpo: 0.8125rem; --tam-campo: 1rem;
+    --tam-chamada: 0.9375rem; --tam-subtitulo: 0.9375rem; --tam-titulo: 1.125rem;
+    --tam-numero-chave: 1.625rem; --tam-titulo-pagina: 1.625rem; --tam-unidade: 0.5em;
+  }
+}
+
+/* IBM Plex Sans e Mono, servidas localmente. */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap; src: url("fonts/IBMPlexSans-Variable.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 100 700; font-display: swap; src: url("fonts/IBMPlexSans-Variable-Italic.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/IBMPlexMono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/IBMPlexMono-500.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/IBMPlexMono-600.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/IBMPlexMono-700.woff2") format("woff2"); }
+
+html { background: var(--fundo); }
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  font-size: var(--tam-corpo);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  background: var(--fundo);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+::selection { background: var(--serie-1); color: var(--texto); }
+:focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: var(--foco); }
+button { cursor: pointer; }
+button:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Rótulo em caixa alta: Plex Mono 700, 0,1em no celular e 0,04em no desktop. */
+.rotulo { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: var(--tam-micro); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primaria); }
+@media (min-width: 640px) { .rotulo { letter-spacing: 0.04em; } }
+
+/* Cartão: superfície, borda de 1 px, raio 12, sem sombra. Cartão roxo de destaque. */
+.cartao { background: var(--superficie); border: 1px solid var(--borda-card); border-radius: 12px; }
+.cartao-destaque { background: var(--destaque); color: var(--sobre-destaque); border-radius: 12px; }
+
+/* Botões: 32 px no desktop e 36 no celular; o de ação principal (CTA) chega a 44 no celular. */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: var(--controle); padding-inline: var(--controle-px);
+  border: 1px solid transparent; border-radius: 8px;
+  font-family: inherit; font-size: var(--tam-apoio); font-weight: 600; line-height: 1; white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--curva-move), border-color var(--dur-micro) var(--curva-move), color var(--dur-micro) var(--curva-move);
+}
+.botao:disabled { opacity: 0.5; cursor: not-allowed; }
+.botao-primario { background: var(--primaria); color: var(--sobre-primaria); }
+.botao-primario:hover { background: var(--primaria-forte); }
+.botao-secundario { background: var(--superficie); border-color: var(--borda-forte); color: var(--texto); }
+.botao-secundario:hover { border-color: var(--primaria); color: var(--primaria); }
+.botao-fantasma { background: transparent; color: var(--texto-sub); }
+.botao-fantasma:hover { background: var(--primaria-suave); color: var(--primaria-forte); }
+.botao-destrutivo { background: var(--erro); color: #fff; }
+.botao-destrutivo:hover { filter: brightness(0.9); }
+.botao-icone { width: var(--controle); padding: 0; border-radius: 9999px; }
+@media (max-width: 639px) { .botao-cta { height: var(--controle-cta); padding-inline: var(--controle-cta-px); } }
+
+/* Campo de texto: 32/36 px de altura, fonte 14 no desktop e 16 no celular. */
+.campo {
+  height: var(--controle); padding-inline: var(--controle-px);
+  background: var(--superficie); color: var(--texto);
+  border: 1px solid var(--borda-forte); border-radius: 8px;
+  font-family: inherit; font-size: var(--tam-campo);
+}
+.campo::placeholder { color: var(--texto-sub); }
+input, select, textarea { font-size: var(--tam-campo); }
+
+/* Selos: forte (roxo, texto branco), médio (roxo claro) e neutro. */
+.selo { display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: var(--tam-apoio); font-weight: 600; white-space: nowrap; }
+.selo-forte { background: var(--selo); color: var(--sobre-destaque); }
+.selo-medio { background: var(--selo-suave); color: var(--sobre-selo-suave); }
+.selo-neutro { background: var(--selo-neutro); color: #fff; }
+
+/* Pílulas de alternância: trilho totalmente arredondado, opções de 28 px, ativa clara com borda. */
+.trilho { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9999px; background: var(--barra); }
+.pilula {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--controle-pequeno);
+  padding-inline: var(--controle-px); border: 1px solid transparent; border-radius: 9999px;
+  background: transparent; color: var(--texto-sub); font-family: inherit; font-size: var(--tam-apoio); font-weight: 500; white-space: nowrap;
+}
+.pilula:hover { color: var(--texto); }
+.pilula[aria-pressed="true"], .pilula[aria-selected="true"], .pilula.ativa { background: var(--superficie); border-color: var(--borda-forte); color: var(--texto); font-weight: 600; }
+
+/* Área de toque de 44 × 44 px no celular sem engordar o controle visível. */
+@media (max-width: 639px) {
+  .toque, .botao, .pilula { position: relative; }
+  .toque::after, .botao::after, .pilula::after {
+    content: ""; position: absolute; top: 50%; left: 50%;
+    width: max(100%, var(--toque)); height: max(100%, var(--toque));
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Tabela: cabeçalho roxo em Plex Sans 700; corpo em Plex Mono 12 (400, primeira coluna 500, total 700). */
+.tabela { width: 100%; border-collapse: collapse; font-size: var(--tam-apoio); }
+.tabela th { background: var(--cabecalho-tabela); color: var(--sobre-destaque); font-weight: 700; padding: 0.5rem 0.75rem; text-align: left; }
+.tabela td { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: var(--tam-micro); padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--borda); }
+.tabela tbody tr > td:first-child { font-weight: 500; }
+.tabela tr.total td { font-weight: 700; }
+.tabela .num { text-align: right; }
