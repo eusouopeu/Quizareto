@@ -25,7 +25,7 @@
   --selo-suave: #f3e8ff;     /* selo médio */
   --sobre-selo-suave: #6b21a8;
   --selo-neutro: #6b655b;
-  --cabecalho-tabela: var(--barra); /* cabeçalho de tabela no bege da barra lateral, texto escuro (5/12/2026) */
+  --cabecalho-tabela: #e3dccd; /* cabeçalho de tabela: um degrau abaixo do bege da barra, texto escuro (5/12/2026) */
   --sobre-cabecalho-tabela: var(--texto);
   --rotulo-barra: #6f6450;   /* rótulos de grupo da barra lateral: bege escuro, 4,7:1 sobre a barra */
   --sobre-destaque: #ffffff;
@@ -59,7 +59,7 @@
   --borda: #4a4743; --borda-forte: #5c5853; --borda-card: var(--borda);
   --primaria: #a855f7; --primaria-forte: #c084fc; --primaria-suave: #3b2a4d; --primaria-linha: #6b21a8; --sobre-primaria: #161514;
   --destaque: #6b21a8; --selo: #7e22ce; --selo-suave: #3b2a4d; --sobre-selo-suave: #e9d5ff; --selo-neutro: #5c5853;
-  --rotulo-barra: #a89d89; --sobre-destaque: #ffffff; --sobre-destaque-2: #f3e8ff;
+  --rotulo-barra: #a89d89; --cabecalho-tabela: var(--barra); --sobre-destaque: #ffffff; --sobre-destaque-2: #f3e8ff;
   --serie-1: #3b0764; --serie-2: #6b21a8; --serie-3: #a855f7; --serie-4: #d8b4fe;
   --categoria-1: #a855f7; --categoria-2: #0d9488; --categoria-3: #ea580c; --trilho: #403d39;
   --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
